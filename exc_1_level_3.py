@@ -1,20 +1,37 @@
 import numpy as np
+import string
+import random
 
-#determinar cantidad de caractares para cada categoria
-14
+MAYUSCULAS = string.ascii_uppercase
+MINUSCULAS = string.ascii_lowercase
+NUMEROS = string.digits
+SIGNES = string.punctuation
 
 
-def crear_contrasenya(chr_nb, majusculas=True, minusculas=True, numeros=True, signes=True) -> str:
+
+def crear_contrasenya(chr_nb, majusculas=True, minusculas=True, numeros=True, signes=False) -> str:
     password = []
-    while (len(password) != check):
-        if majusculas:
-            # nb = chr_nb / 4
-            nb = 3
-            rnd = np.random.randint(1, nb + np.random.randint( -1 * (nb // 2), nb)) 
-            data = []
-    
+    cat_nb = majusculas + minusculas + numeros + signes
+    idx = np.random.multinomial(chr_nb - cat_nb, [1 / cat_nb] * cat_nb)
+    idx += 1
+    print
+    if majusculas:
+        chrs = [random.choice(MAYUSCULAS) for x in range(idx[0])]
+        password.extend(chrs)
+    if minusculas:
+        chrs = [random.choice(MINUSCULAS) for x in range(idx[1])]
+        password.extend(chrs)
+    if numeros:
+        chrs = [random.choice(NUMEROS) for x in range(idx[2])]
+        password.extend(chrs)
+    if signes:
+        chrs = [random.choice(SIGNES) for x in range(idx[3])]
+        password.extend(chrs)
+    # print(np.random.shuffle(password))
+    print(password)
+    # return "".join(list(np.random.shuffle(password)))
 
-nb = 3
-rnd = np.random.randint(1, nb + np.random.randint( -1 * (nb // 2), nb + 2)) 
-rnd2 = np.random.randint(1, nb + np.random.randint( -1 * (nb // 2), nb + 2)) 
-print(rnd, rnd2)
+
+crear_contrasenya(12)
+
+
