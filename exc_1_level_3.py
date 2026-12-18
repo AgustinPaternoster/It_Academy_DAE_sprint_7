@@ -27,11 +27,11 @@ def crear_contrasenya(chr_nb, majusculas=True, minusculas=True, numeros=True, si
     if signes:
         chrs = [random.choice(SIGNES) for x in range(idx[3])]
         password.extend(chrs)
-    # print(np.random.shuffle(password))
-    print(password)
-    # return "".join(list(np.random.shuffle(password)))
+    rnd_password = np.array(password)
+    np.random.shuffle(rnd_password)
+    return "".join(rnd_password)
 
 
-crear_contrasenya(12)
+print(crear_contrasenya(12, signes=True))
 
 
